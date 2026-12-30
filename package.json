@@ -4,7 +4,7 @@
   "description": "Node-RED nodes for Adanos stock and crypto market sentiment",
   "license": "MIT",
   "author": "Alexander Schneider",
-  "homepage": "https://adanos.org",
+  "homepage": "https://adanos.com",
   "bugs": {
     "url": "https://github.com/adanos-software/node-red-contrib-adanos/issues"
   },
