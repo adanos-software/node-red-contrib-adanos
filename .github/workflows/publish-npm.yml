@@ -75,7 +75,7 @@ jobs:
           const fs = require("node:fs");
           const path = require("node:path");
 
-          const packagePath = require.resolve("@adanos/node-red-contrib-adanos/package.json");
+          const packagePath = require.resolve("node-red-contrib-adanos/package.json");
           const packageRoot = path.dirname(packagePath);
           const metadata = JSON.parse(fs.readFileSync(packagePath, "utf8"));
           const nodeFile = path.join(packageRoot, metadata["node-red"].nodes.adanos);
