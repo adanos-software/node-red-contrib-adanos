@@ -94,7 +94,7 @@ describe("Adanos Node-RED nodes", () => {
       operation: "stock",
       market: "reddit",
       asset: "TSLA",
-      options: { days: 7 },
+      options: { from: new Date(Date.now() - 6 * 86400000).toISOString().slice(0, 10) },
     }]);
     assert.deepEqual(clientOptions, [{ apiKey: "secret-key" }]);
     assert.deepEqual(result.payload, { market: "reddit", asset: "TSLA" });
@@ -125,6 +125,24 @@ describe("Adanos Node-RED nodes", () => {
       asset: "BTC",
       options: { from: "2026-07-01", to: "2026-07-07" },
     }]);
+  });
+
+  test("days with an end date become an explicit window", async () => {
+    const calls = [];
+    const module = moduleWithClient(calls, []);
+    const { input, output } = await loadNode(module, {
+      type: "adanos-stock",
+      platform: "news",
+      ticker: "TSLA",
+      tickerType: "str",
+      from: "",
+      to: "2026-03-01",
+      days: "7",
+    });
+
+    await receive(input, output, {});
+
+    assert.deepEqual(calls[0].options, { from: "2026-02-23", to: "2026-03-01" });
   });
 
   test("trending forwards pagination and platform-specific overrides", async () => {

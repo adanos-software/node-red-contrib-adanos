@@ -1,10 +1,10 @@
 {
   "name": "node-red-contrib-adanos",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Node-RED nodes for Adanos stock and crypto market sentiment",
   "license": "MIT",
   "author": "Alexander Schneider",
-  "homepage": "https://adanos.org",
+  "homepage": "https://adanos.com",
   "bugs": {
     "url": "https://github.com/adanos-software/node-red-contrib-adanos/issues"
   },
